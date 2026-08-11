@@ -1,0 +1,516 @@
+/* Font */
+html, body, [class*="css"] {
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+}
+#MainMenu, footer { visibility: hidden; }
+
+/* Keep only a minimal header so content aligns to top */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    border-bottom: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Keep content aligned close to top — offset matches fixed header height */
+.block-container {
+    padding-top: 5.5rem !important;
+}
+
+/* Keep toolbar non-blocking; do not force fixed positioning */
+header[data-testid="stHeader"] [data-testid="stToolbar"] {
+    position: static !important;
+    z-index: auto !important;
+}
+
+/* ── Top header bar (minimal) ── */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    border-bottom: none !important;
+}
+/* Remove header controls */
+header[data-testid="stHeader"] [data-testid="stDeployButton"],
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] {
+    display: none !important;
+}
+
+/* Hide sidebar and its collapsed toggle entirely */
+section[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"] {
+    display: none !important;
+}
+/* All text nodes inside the header */
+header[data-testid="stHeader"],
+header[data-testid="stHeader"] *,
+header[data-testid="stHeader"] span,
+header[data-testid="stHeader"] p,
+header[data-testid="stHeader"] div {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+/* All SVG icons — path, circle, rect etc. */
+header[data-testid="stHeader"] svg,
+header[data-testid="stHeader"] svg path,
+header[data-testid="stHeader"] svg circle,
+header[data-testid="stHeader"] svg rect,
+header[data-testid="stHeader"] svg polygon {
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+}
+/* Header icon buttons */
+header[data-testid="stHeader"] button {
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    opacity: 1 !important;
+}
+header[data-testid="stHeader"] button:hover {
+    background: rgba(255,255,255,0.15) !important;
+    opacity: 1 !important;
+}
+/* Status widget + Stop button — always visible, no hover change */
+header[data-testid="stHeader"] [data-testid="stStatusWidget"],
+header[data-testid="stHeader"] [data-testid="stStatusWidget"]:hover,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] *,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] *:hover,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button:hover,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button:focus,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button:active,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button span,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button span:hover,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] svg,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] svg:hover,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] svg path,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] svg path:hover,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] svg circle,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] svg rect {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button:hover,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button:focus,
+header[data-testid="stHeader"] [data-testid="stStatusWidget"] button:active {
+    background: rgba(255,255,255,0.12) !important;
+    border: 1px solid rgba(255,255,255,0.45) !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 0.82rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+/* Hide Deploy button but keep sidebar toggle/toolbar functional */
+[data-testid="stDeployButton"],
+[data-testid="stDeployButton"] > button,
+[data-testid="stAppDeployButton"],
+[data-testid="stAppDeployButton"] > button,
+button[aria-label="Deploy"],
+button[title="Deploy"],
+[data-testid="stMainMenu"],
+[data-testid="stMainMenu"] > button,
+button[aria-label="Settings"],
+button[title="Settings"],
+[data-testid="stSettings"],
+[data-testid="stSettings"] > button,
+button[aria-label="Theme"],
+button[title="Theme"] {
+    display: none !important;
+}
+
+/* Theme tokens for readable light/dark modes */
+:root {
+    --rag-main-bg: #f0f4f9;
+    --rag-main-text: #0f172a;
+    --rag-subheading-text: #1e3a5f;
+    --rag-muted-text: #334155;
+    --rag-panel-bg: #ffffff;
+    --rag-input-border: #c8d6e8;
+    --rag-divider: #dce6f0;
+    --rag-secondary-bg: #ffffff;
+    --rag-secondary-text: #374151;
+    --rag-secondary-border: #d1d9e8;
+    --rag-option-bg: #ffffff;
+    --rag-option-selected: #eaf1ff;
+    --rag-rag-banner-bg: #eef2ff;
+    --rag-rag-banner-border: #2563eb;
+    --rag-rag-banner-text: #1e3a5f;
+    --rag-gemini-banner-bg: #f0fdf4;
+    --rag-gemini-banner-border: #16a34a;
+    --rag-gemini-banner-text: #14532d;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --rag-main-bg: #0b1220;
+        --rag-main-text: #f8fafc;
+        --rag-subheading-text: #e2e8f0;
+        --rag-muted-text: #cbd5e1;
+        --rag-panel-bg: #111827;
+        --rag-input-border: #334155;
+        --rag-divider: #334155;
+        --rag-secondary-bg: #1f2937;
+        --rag-secondary-text: #f8fafc;
+        --rag-secondary-border: #475569;
+        --rag-option-bg: #111827;
+        --rag-option-selected: #1e293b;
+        --rag-rag-banner-bg: #172554;
+        --rag-rag-banner-border: #60a5fa;
+        --rag-rag-banner-text: #dbeafe;
+        --rag-gemini-banner-bg: #14532d;
+        --rag-gemini-banner-border: #86efac;
+        --rag-gemini-banner-text: #dcfce7;
+    }
+}
+
+/* Support Streamlit explicit dark theme selection */
+html[data-theme="dark"],
+body[data-theme="dark"] {
+    --rag-main-bg: #0b1220;
+    --rag-main-text: #f8fafc;
+    --rag-subheading-text: #e2e8f0;
+    --rag-muted-text: #cbd5e1;
+    --rag-panel-bg: #111827;
+    --rag-input-border: #334155;
+    --rag-divider: #334155;
+    --rag-secondary-bg: #1f2937;
+    --rag-secondary-text: #f8fafc;
+    --rag-secondary-border: #475569;
+    --rag-option-bg: #111827;
+    --rag-option-selected: #1e293b;
+    --rag-rag-banner-bg: #172554;
+    --rag-rag-banner-border: #60a5fa;
+    --rag-rag-banner-text: #dbeafe;
+    --rag-gemini-banner-bg: #14532d;
+    --rag-gemini-banner-border: #86efac;
+    --rag-gemini-banner-text: #dcfce7;
+}
+
+/* Dark-theme-only label/readability fixes */
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main label,
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [data-testid="stWidgetLabel"],
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [data-testid="stWidgetLabel"] *,
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [role="radiogroup"] label,
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [role="radiogroup"] span,
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [data-testid="stFileUploaderDropzoneInstructions"],
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [data-testid="stFileUploaderDropzoneInstructions"] * {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [data-baseweb="select"] *,
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [data-baseweb="input"] *,
+html[data-theme="dark"] div[data-testid="stAppViewContainer"] .main [data-baseweb="textarea"] * {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+}
+
+/* Page background */
+.stApp { background-color: var(--rag-main-bg) !important; }
+
+/* Main content contrast */
+div[data-testid="stAppViewContainer"] .main,
+div[data-testid="stAppViewContainer"] .main p,
+div[data-testid="stAppViewContainer"] .main span,
+div[data-testid="stAppViewContainer"] .main label,
+div[data-testid="stAppViewContainer"] .main li,
+div[data-testid="stAppViewContainer"] .main .stMarkdown,
+div[data-testid="stAppViewContainer"] .main [data-testid="stWidgetLabel"] {
+    color: var(--rag-main-text) !important;
+    -webkit-text-fill-color: var(--rag-main-text) !important;
+    opacity: 1 !important;
+}
+
+/* Explicit widget-label internals for radio/select/file-uploader labels */
+div[data-testid="stAppViewContainer"] .main [data-testid="stWidgetLabel"] > div,
+div[data-testid="stAppViewContainer"] .main [data-testid="stWidgetLabel"] p,
+div[data-testid="stAppViewContainer"] .main [data-testid="stWidgetLabel"] span,
+div[data-testid="stAppViewContainer"] .main [data-testid="stWidgetLabel"] label,
+div[data-testid="stAppViewContainer"] .main [data-testid="stFileUploaderDropzoneInstructions"] span,
+div[data-testid="stAppViewContainer"] .main [data-testid="stFileUploaderDropzoneInstructions"] small,
+div[data-testid="stAppViewContainer"] .main [role="radiogroup"] label,
+div[data-testid="stAppViewContainer"] .main [role="radiogroup"] span {
+    color: var(--rag-main-text) !important;
+    -webkit-text-fill-color: var(--rag-main-text) !important;
+    opacity: 1 !important;
+}
+
+/* Ensure selectbox/radio values are readable in themed environments */
+div[data-testid="stAppViewContainer"] .main div[data-baseweb="select"] * {
+    color: var(--rag-main-text) !important;
+    -webkit-text-fill-color: var(--rag-main-text) !important;
+}
+
+/* Dropdown menu options (popover) contrast */
+div[data-baseweb="popover"] [role="listbox"] [role="option"] {
+    color: var(--rag-main-text) !important;
+    background: var(--rag-option-bg) !important;
+}
+div[data-baseweb="popover"] [role="listbox"] [role="option"][aria-selected="true"] {
+    background: var(--rag-option-selected) !important;
+}
+
+/* ── Page headings ── */
+h1 { color: var(--rag-main-text) !important; font-weight: 800 !important; letter-spacing: -0.5px; }
+h2 { color: var(--rag-subheading-text) !important; font-weight: 700 !important; }
+h3 { color: var(--rag-subheading-text) !important; font-weight: 600 !important; }
+
+/* ── Main area text inputs / text areas ── */
+div[data-baseweb="input"],
+div[data-baseweb="base-input"],
+div[data-baseweb="textarea"],
+div[data-testid="stTextInput"] div[data-baseweb="input"],
+div[data-testid="stTextInput"] div[data-baseweb="base-input"],
+div[data-testid="stTextArea"] div[data-baseweb="textarea"] {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px #2563eb !important;
+    border-radius: 8px !important;
+    background: var(--rag-panel-bg) !important;
+    transition: box-shadow 0.2s !important;
+}
+div[data-baseweb="input"]:focus-within,
+div[data-baseweb="base-input"]:focus-within,
+div[data-baseweb="textarea"]:focus-within,
+div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
+div[data-testid="stTextInput"] div[data-baseweb="base-input"]:focus-within,
+div[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within {
+    box-shadow: 0 0 0 2px #1d4ed8, 0 0 0 5px rgba(37,99,235,0.22) !important;
+}
+div[data-baseweb="input"] input,
+div[data-baseweb="base-input"] input,
+div[data-baseweb="textarea"] textarea {
+    color: var(--rag-main-text) !important;
+    -webkit-text-fill-color: var(--rag-main-text) !important;
+    background: transparent !important;
+}
+
+/* ── Dropdowns / selectboxes ── */
+div[data-baseweb="select"],
+div[data-testid="stSelectbox"] div[data-baseweb="select"] {
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px #2563eb !important;
+    border-radius: 8px !important;
+    background: var(--rag-panel-bg) !important;
+    transition: box-shadow 0.2s !important;
+}
+div[data-baseweb="select"]:focus-within,
+div[data-testid="stSelectbox"] div[data-baseweb="select"]:focus-within {
+    box-shadow: 0 0 0 2px #1d4ed8, 0 0 0 5px rgba(37,99,235,0.22) !important;
+}
+div[data-baseweb="select"] > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+}
+div[data-baseweb="select"] > div {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+}
+div[data-baseweb="select"] svg,
+div[data-baseweb="select"] svg path,
+div[data-baseweb="select"] svg circle,
+div[data-baseweb="select"] svg rect {
+    color: #0f172a !important;
+    fill: #0f172a !important;
+    stroke: #0f172a !important;
+}
+
+/* ── Buttons ── */
+button[data-testid="baseButton-primary"] {
+    background: linear-gradient(90deg, #2563eb, #1d4ed8) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    box-shadow: 0 2px 6px rgba(37,99,235,0.30) !important;
+    transition: opacity 0.15s, transform 0.1s !important;
+}
+button[data-testid="baseButton-primary"]:hover  { opacity: 0.88 !important; }
+button[data-testid="baseButton-primary"]:active { transform: scale(0.97) !important; }
+
+button[data-testid="baseButton-secondary"] {
+    background: var(--rag-secondary-bg) !important;
+    color: var(--rag-secondary-text) !important;
+    border: 2px solid var(--rag-secondary-border) !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    transition: border-color 0.15s !important;
+}
+button[data-testid="baseButton-secondary"]:hover {
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+/* ── Combined storage + ingestion panel ── */
+.st-key-ingest_panel {
+    border: 2px dashed #a0b4d0 !important;
+    border-radius: 10px !important;
+    background: var(--rag-panel-bg) !important;
+    padding: 0.85rem 0.85rem 0.6rem 0.85rem !important;
+    margin-bottom: 1.1rem !important;
+}
+.st-key-ingest_panel:hover {
+    border-color: #2563eb !important;
+}
+.st-key-ingest_panel h4,
+.st-key-ingest_panel .stMarkdown h4 {
+    color: var(--rag-subheading-text) !important;
+    font-size: 0.97rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.5rem !important;
+}
+.st-key-ingest_panel [data-testid="stFileUploader"] {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* ── RAG query panel ── */
+.st-key-rag_panel {
+    border: 2px dashed #a0b4d0 !important;
+    border-radius: 10px !important;
+    background: var(--rag-panel-bg) !important;
+    padding: 0.75rem 0.75rem 0.5rem 0.75rem !important;
+    margin-bottom: 1rem !important;
+}
+.st-key-rag_panel:hover {
+    border-color: #2563eb !important;
+}
+
+/* ── Gemini direct panel ── */
+.st-key-gemini_panel {
+    border: 2px dashed #a0b4d0 !important;
+    border-radius: 10px !important;
+    background: var(--rag-panel-bg) !important;
+    padding: 0.75rem 0.75rem 0.5rem 0.75rem !important;
+}
+
+/* Keep all dotted panels and their controls aligned consistently */
+.st-key-ingest_panel,
+.st-key-rag_panel,
+.st-key-gemini_panel {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.st-key-ingest_panel [data-testid="stTextInput"],
+.st-key-ingest_panel [data-testid="stTextArea"],
+.st-key-ingest_panel [data-testid="stSelectbox"],
+.st-key-ingest_panel [data-testid="stFileUploader"],
+.st-key-ingest_panel [data-testid="stButton"],
+.st-key-ingest_panel [data-testid="stRadio"],
+.st-key-rag_panel [data-testid="stTextInput"],
+.st-key-rag_panel [data-testid="stTextArea"],
+.st-key-rag_panel [data-testid="stSelectbox"],
+.st-key-rag_panel [data-testid="stFileUploader"],
+.st-key-rag_panel [data-testid="stButton"],
+.st-key-rag_panel [data-testid="stRadio"],
+.st-key-gemini_panel [data-testid="stTextInput"],
+.st-key-gemini_panel [data-testid="stTextArea"],
+.st-key-gemini_panel [data-testid="stSelectbox"],
+.st-key-gemini_panel [data-testid="stFileUploader"],
+.st-key-gemini_panel [data-testid="stButton"],
+.st-key-gemini_panel [data-testid="stRadio"] {
+    width: 100% !important;
+}
+
+.st-key-ingest_panel [role="radiogroup"],
+.st-key-rag_panel [role="radiogroup"],
+.st-key-gemini_panel [role="radiogroup"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.55rem 1rem !important;
+}
+
+/* ── Dividers ── */
+hr { border-color: var(--rag-divider) !important; }
+
+/* ── Alert / success / error banners ── */
+div[data-testid="stAlert"] {
+    border-radius: 8px !important;
+    border-left-width: 4px !important;
+}
+
+/* ── Expanders ── */
+details summary {
+    font-weight: 600 !important;
+    color: #1e3a5f !important;
+}
+
+/* ── Output result area ── */
+.result-box {
+    background: #ffffff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.75rem;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.07);
+}
+
+/* ── App header + response banners ── */
+.app-page-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: var(--rag-main-bg);
+    padding: 0.65rem 2rem 0.65rem 2rem;
+    border-bottom: 2px solid var(--rag-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.app-page-title {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--rag-main-text);
+    line-height: 1;
+    margin-bottom: 0.45rem;
+}
+.app-page-subtitle {
+    display: block;
+    color: var(--rag-muted-text);
+    font-size: 0.92rem;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 600;
+}
+.response-banner {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    border-left-width: 4px;
+    border-left-style: solid;
+}
+.response-banner__title {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.response-banner--rag {
+    background: var(--rag-rag-banner-bg);
+    border-left-color: var(--rag-rag-banner-border);
+}
+.response-banner--rag .response-banner__title {
+    color: var(--rag-rag-banner-text);
+}
+.response-banner--gemini {
+    background: var(--rag-gemini-banner-bg);
+    border-left-color: var(--rag-gemini-banner-border);
+}
+.response-banner--gemini .response-banner__title {
+    color: var(--rag-gemini-banner-text);
+}

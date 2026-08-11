@@ -1,0 +1,8 @@
+.env
+myenv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+langchain_chains/
+vector_data_store/

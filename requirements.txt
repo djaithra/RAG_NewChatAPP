@@ -1,0 +1,32 @@
+# UI
+streamlit>=1.20.0
+
+# LangChain core + common integrations
+langchain>=1.0
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-google-genai
+# Google Generative AI (direct Gemini client)
+google-genai
+# Explicit pin prevents corrupt/missing install of google.rpc namespace
+googleapis-common-protos>=1.75.0
+# ChromaDB (persistent vector store)
+chromadb>=1.5.1,<2
+langchain-chroma>=1.1.0
+
+# Document loaders
+pypdf>=3.8.0
+docx2txt>=0.8
+python-docx>=0.8.11
+
+# Graph visualisation (used by chain.get_graph().print_ascii())
+grandalf
+
+# Config & runtime
+python-dotenv
+pydantic>=2.12
+pydantic-settings>=2.2
+typing-extensions>=4.12
+setuptools
+wheel

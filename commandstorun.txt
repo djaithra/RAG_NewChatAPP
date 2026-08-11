@@ -1,0 +1,23 @@
+python -m venv myenv
+.\myenv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+python manage_collection.py
+
+python .\langchain_chains\1-simple_chain.py
+python .\langchain_chains\2-sequential_chain.py
+python .\langchain_chains\3-parallel_chain.py
+python .\langchain_chains\4-conditional_chain.py
+
+
+# From C:\Workspace\RND\RAG_ChatApp
+Remove-Item -Recurse -Force myenv
+python -m venv myenv
+myenv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Build the image
+docker build -t ragify-app .
+
+# Run — mount a local folder for persistent ChromaDB data and pass your .env vars
+docker run -p 8501:8501 --env-file .env -v "$(pwd)/vector_data_store:/app/vector_data_store" ragify-app
+docker run -p 8501:8501 --env-file .env -v "${PWD}/vector_data_store:/app/vector_data_store" --name ragify-container ragify-app
